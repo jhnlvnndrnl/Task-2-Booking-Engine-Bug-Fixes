@@ -24,12 +24,27 @@ export function parseSlotId(slotId) {
 }
 
 /** Start hours (IST) of the slots that exist for a pitch on a date. */
+// export function openHours(pitch, date) {
+//   if (!isValidDate(date)) return [];
+//   const { venue } = pitch;
+//   if (venue.closedDays.includes(weekdayOf(date))) return [];
+//   const open = Number(venue.opens.slice(0, 2));
+//   const close = Number(venue.closes.slice(0, 2));
+//   const hours = [];
+//   for (let h = open; h < close; h++) hours.push(h);
+//   return hours;
+// }
+
 export function openHours(pitch, date) {
   if (!isValidDate(date)) return [];
   const { venue } = pitch;
-  if (venue.closedDays.includes(weekdayOf(date))) return [];
+  const day = weekdayOf(date);
+  if (venue.closedDays.includes(day)) return [];
+  const closeTime = venue.lateClose?.days.includes(day)
+    ? venue.lateClose.closes
+    : venue.closes;
   const open = Number(venue.opens.slice(0, 2));
-  const close = Number(venue.closes.slice(0, 2));
+  const close = Number(closeTime.slice(0, 2));
   const hours = [];
   for (let h = open; h < close; h++) hours.push(h);
   return hours;
